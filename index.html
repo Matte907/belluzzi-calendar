@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calendario Docenti – Belluzzi da Vinci</title>
+<meta name="description" content="Calendario di circolari e impegni per i docenti dell'Istituto Belluzzi da Vinci.">
+<meta name="theme-color" content="#17233b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top">
+  <div><h1>Calendario Docenti</h1><p>Istituto Belluzzi da Vinci</p></div>
+  <nav>
+    <button id="bImport" class="pri">Importa circolare</button>
+    <button id="bNew">Nuovo impegno</button>
+    <button id="bIcs">Esporta .ics</button>
+    <button id="bBackup">Backup</button>
+    <button id="bRestore">Ripristina</button>
+    <input id="fRestore" type="file" accept=".json" hidden>
+  </nav>
+</header>
+<main>
+  <section class="cal" aria-label="Calendario">
+    <div class="bar">
+      <button id="prev" aria-label="Mese precedente">‹</button>
+      <h2 id="month"></h2>
+      <button id="next" aria-label="Mese successivo">›</button>
+      <button id="today">Oggi</button>
+    </div>
+    <div id="grid" class="grid" role="grid"></div>
+  </section>
+  <aside>
+    <input id="q" type="search" placeholder="Cerca per titolo, nota o n. circolare">
+    <div id="filters" class="filters"></div>
+    <h3 id="dayTitle"></h3><div id="dayList"></div>
+    <h3>Prossimi impegni</h3><div id="upList"></div>
+  </aside>
+</main>
+
+<dialog id="dEvent"><form id="fEvent" autocomplete="off">
+  <h2 id="evHead">Nuovo impegno</h2>
+  <label>Titolo<input name="title" required maxlength="160"></label>
+  <div class="row"><label>Data<input name="date" type="date" required></label>
+  <label>Ora<input name="time" type="time"></label></div>
+  <div class="row"><label>Tipo<select name="cat"></select></label>
+  <label>N. circolare<input name="circ" maxlength="12"></label></div>
+  <label>Note<textarea name="notes" rows="3"></textarea></label>
+  <label>Origine<input name="source" placeholder="es. circolare_45.pdf"></label>
+  <div class="act"><button type="button" id="evCancel">Annulla</button><button class="pri" type="submit">Salva</button></div>
+</form></dialog>
+
+<dialog id="dImport"><div class="imp">
+  <h2>Importa da circolare o mail</h2>
+  <p class="hint">Carica un PDF, un Word (.docx) o un testo, oppure incolla il testo di una mail. Le date sono trovate con regole fisse, senza intelligenza artificiale: controlla sempre i risultati prima di salvare.</p>
+  <input id="file" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg">
+  <textarea id="paste" rows="5" placeholder="…oppure incolla qui il testo della circolare o della mail"></textarea>
+  <div class="act"><button id="impClose" type="button">Chiudi</button><button id="impGo" class="pri" type="button">Analizza testo</button></div>
+  <div id="impMsg" class="hint" role="status"></div>
+  <div id="impRes"></div>
+  <div class="act" id="impSaveBar" hidden><button id="impSave" class="pri" type="button">Aggiungi i selezionati</button></div>
+</div></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>

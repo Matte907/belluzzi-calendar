@@ -1,0 +1,2 @@
+{"name":"Calendario Docenti – Belluzzi da Vinci","short_name":"Calendario BdV","description":"Circolari e impegni dei docenti","start_url":"./","scope":"./","display":"standalone","orientation":"any","lang":"it","background_color":"#17233b","theme_color":"#17233b",
+"icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
