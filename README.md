@@ -1,4 +1,4 @@
-# Calendario Docenti – Istituto Belluzzi da Vinci
+# Calendario – Istituto Belluzzi da Vinci
 PWA (HTML/CSS/JS puri, nessuna build) per consultare circolari e impegni. Nessuna AI: le date sono estratte con espressioni regolari.
 
 ## Funzioni
@@ -11,3 +11,5 @@ Calendario mensile, filtri per tipo, ricerca, impegni manuali, import da PDF/DOC
 
 ## Test in locale
 `python3 -m http.server 8080` poi http://localhost:8080 (il service worker richiede https o localhost).
+## Autore
+Matteo Renzi, classe 5I
